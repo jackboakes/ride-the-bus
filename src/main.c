@@ -46,7 +46,7 @@ typedef enum Rank
     Rank_Count
 } Rank;
 
-static const char* SuitToString(Suit suit)
+char* SuitToString(Suit suit)
 {
     switch (suit)
     {
@@ -59,7 +59,7 @@ static const char* SuitToString(Suit suit)
     }
 }
 
-static const char* RankToString(Rank rank)
+char* RankToString(Rank rank)
 {
     switch (rank)
     {
@@ -127,7 +127,7 @@ Entity StackPop(Stack* stack)
     return stack->data[stack->capacity];
 }
 
-AddCards(Stack* stack)
+void AddCards(Stack* stack)
 {
     for (int suit = Suit_None + 1; suit < Suit_Count; suit++)
     {
@@ -140,6 +140,14 @@ AddCards(Stack* stack)
             StackPush(stack, entity);
         }
     }
+}
+
+void PrintCard(Entity* card)
+{
+    const char* rank = RankToString(card->rank);
+    const char* suit = SuitToString(card->suit);
+
+    printf("%s of %s\n", rank, suit);
 }
 
 void ToLower(char* string)
@@ -210,6 +218,8 @@ int main(void)
                 if (strcmp(input, colour) == 0)
                 {
                     printf("Correct you can move on!\n");
+                    printf("Card 1: ");
+                    PrintCard(&card);
                     mode = GameMode_HighLow;
                 }
                 else
@@ -240,6 +250,8 @@ int main(void)
                 ToLower(input);
                 if (strcmp(input, result) == 0)
                 {
+                    printf("Card 2: ");
+                    PrintCard(&card);
                     printf("Correct you can move on!\n");
                     mode = GameMode_InsideOut;
                 }
@@ -273,6 +285,8 @@ int main(void)
                 ToLower(input);
                 if (strcmp(input, result) == 0)
                 {
+                    printf("Card 3: ");
+                    PrintCard(&card);
                     printf("Correct you can move on!\n");
                     mode = GameMode_Suit;
                 }
@@ -295,6 +309,8 @@ int main(void)
                 ToLower(input);
                 if (strcmp(input, suit) == 0)
                 {
+                    printf("Card 4: ");
+                    PrintCard(&card);
                     printf("You win!\n");
                     playing = 0;
                 }
